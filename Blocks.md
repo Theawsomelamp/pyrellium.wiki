@@ -26,4 +26,4 @@ A highly volatile plant growing in the monolith plains, any contact with it will
 Commonly found floating on the lava lakes in "colder" areas of the nether, blackstone rocks do just that, float on lava, they can be placed on lava to quickly traverse over it, without having to mess around with bridging.
 
 ## Pyrolily
-Found in the burning grove, pyrolilies set you on fire for 3 seconds when touched, after which they become inactive for 1o seconds, being safe to touch.
+Found in the burning grove, pyrolilies set you on fire for 3 seconds when touched, after which they become inactive for 10 seconds, being safe to touch.
