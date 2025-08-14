@@ -4,8 +4,8 @@ Burning logs can be obtained from burning trees found in the burning grove, alon
 ## Budding Opal
 Budding opal is found in opal geodes, and produces opal clusters over time, like budding amethyst does for amethyst. Fully grown opal clusters can be mined to obtain opal.
 
-## Freezing Ice
-Found in the frostburn valley, freezing ice gives the freezing effect from powder snow to anyone who touches it, jumping will cause the effect to not worsen.
+## Black Ice
+Found in the frostburn valley, black ice gives the freezing effect from powder snow to anyone who touches it, jumping will cause the effect to not worsen.
 
 ## Silk
 Found in the infested valley, silk carpets and hanging silk share one purpose, to slow you down. Hanging silk behaving more like cobwebs, while silk carpets behave more like honey blocks, preventing jumping and slowing you down. Hanging silk can be bonemealed to extend it downwards.
@@ -27,3 +27,6 @@ Commonly found floating on the lava lakes in "colder" areas of the nether, black
 
 ## Pyrolily
 Found in the burning grove, pyrolilies set you on fire for 3 seconds when touched, after which they become inactive for 10 seconds, being safe to touch.
+
+## Headstone
+Found in ghostly woods, headstones are a morbid decoration, that can fully be written on like a sign. Perfect for a graveyard.
