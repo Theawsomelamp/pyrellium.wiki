@@ -50,7 +50,7 @@ Any biome specific mod feature that only targets an addition to a specific biome
 `soul_sand_valley_bones`: determines if the placeable bones should generate across soul sand valley, this is the only biome specific addition to a vanilla biome
 
 
-# `blocks`:
+# `blocks`
 Adjusts some values of certain blocks, quite limited at the moment, though is sure to expand when more complex blocks get added. These are also the only config options that can be edited on the fly. It is recommended to sort out the others before making any sort of permanent world.
 
 `bomb_flower_explosion_strength`: determines how large and damaging the explosion from the bomb plants and flowers should be, defaults to 1, value doesn't exactly correlate directly to damage, so it might be a bit of trial and error to find a value that works here
