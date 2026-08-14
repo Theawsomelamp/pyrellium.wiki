@@ -1,3 +1,5 @@
+### Last update: 0.2.2
+
 ## Opal
 Opal is a new nether gem, used in crafting recipes for several new items. It can be obtained from opal clusters, a block produced in the opal geode. It doesn't do much on it's own, and is more used as a crafting ingredient for other new items. Like amethyst, it can be used as a trim material.
 
