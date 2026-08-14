@@ -208,7 +208,7 @@ Example:
 ```
 
 ## Features
-Features, like biomes, are also entirely defined by vanilla datapack in pyrellium, the notable difference here, is that pyrellium adds some custom feature types as well you can use in datapack, which can be found in the Features part of the wiki.
+Features, like biomes, are also entirely defined by vanilla datapack in pyrellium, the notable difference here, is that pyrellium adds some custom feature types as well you can use in datapack, which can be found in the Features part (https://github.com/Theawsomelamp/pyrellium/wiki/Feature-Types).
 
 
 ## Surface Rules
