@@ -1,3 +1,5 @@
+### Last update: 0.2.2
+
 ## Burning Wood
 Burning logs can be obtained from burning trees found in the burning grove, along with a sapling and leaves, and functions as a full woodset, everything can be made, from planks to chest boats. Despite being called burning wood, it is not fire resistance unlike the other nether woods.
 
