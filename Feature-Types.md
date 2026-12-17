@@ -1,4 +1,4 @@
-### Last updated: 0.4.0
+### Last updated: 0.5.1
 
 A collection of pyrellium's custom feature types
 
@@ -51,7 +51,7 @@ Adds a small blob on a wall of a certain block (or blocks), will only affect the
 
 Fields:
 
-`target` A block state provider, the block(s) to replace
+`target` A block target, a list of blocks that are valid to replace.
 
 `provider` A block state provider, the block(s) to replace with
 
@@ -141,9 +141,21 @@ Generates a somewhat bushy collection of leaves, with columns of leaves drooping
 Fields:
 
 `chance` float, range 0 to 1, the chance for leaves to droop down from a bottom leaf block
+
 `length` int provider, range 0 to 16, the length of the drooping columns
 
 
 ### `pyrellium:willow_foliage_placer`
 
 Generates leaves used by the burning tree, has no unique fields
+
+
+### `pyrellium:alter_surface`
+
+A tree decorator that work similarly to vanilla's `alter_ground` decorator, but with the distinction to specify the block it can replace, instead of being hardcoded to be the `minecraft:dirt` tag
+
+Fields:
+
+`target` A block target, a list of blocks that are valid to replace
+
+`provider` A block state provider, the block(s) to alter the surface with
