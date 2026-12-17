@@ -1,13 +1,13 @@
-### Last update: 0.4.0
+### Last update: 0.5.1
 
-Pyrellium is extensively configurable, but some options are not always clearly availible, this page is meant to combat that, and properly explain what all configuration does, and what quirks it might have.
+Pyrellium is extensively configurable, but some options are not always clearly available, this page is meant to combat that, and properly explain what all configuration does, and what quirks it might have.
 
 # Config
 
-The configuration file can be found at `/config/pyrellium.json`
+The configuration file can be found at `/config/pyrellium.json5`
 ```json5 
+
 {
-  "comment": "For help with the config, refer to https://github.com/Theawsomelamp/pyrellium#configuration",
   // Configuration options applying to blocks
   "blocks": {
     // Makes the vanilla bone item placeable
@@ -16,6 +16,8 @@ The configuration file can be found at `/config/pyrellium.json`
     // Makes the vanilla mushroom items placeable on walls
     // Has no effect on if the block can generate in the world
     "placeable_wall_mushrooms": true,
+    // Determines if black ice gives powdered snow like freezing when standing on it
+    "black_ice_freezing": true,
     // The upwards velocity gained by landing on a red bounceshroom
     // 1.0 correlates to about 4 blocks
     "red_bounceshroom_bounce": 1.0,
@@ -46,13 +48,16 @@ The configuration file can be found at `/config/pyrellium.json`
     "mushroom_cap_effects": [
       "minecraft:poison"
     ],
-    // The radius the amethyst and opal arrow deal damage in when shattering.
+    // The radius the amethyst and opal arrow deal damage in when shattering
     "crystal_arrow_shatter_radius": 2,
-    // The damage the amethyst and opal arrow deal when shattering.
+    // The damage the amethyst and opal arrow deal when shattering
     "crystal_arrow_shatter_damage": 2
   },
   // Configuration options applying to entities
   "entities": {
+    // The chance from 0 to 1 for a skeleton in the Nether to spawn holding either an Opal or Amethyst Arrow
+    // Only applies to skeletons that spawn in the Nether
+    "skeleton_crystal_arrow_chance": 0.05,
     "geodin": {
       // The likelihood of an entity to spawn
       // Higher numbers mean more likely, though is also dependent on spawn group
@@ -63,9 +68,7 @@ The configuration file can be found at `/config/pyrellium.json`
       "attributes": {
         "max_health": 16.0,
         "armor": 4.0,
-        "movement_speed": 0.2,
-        // As the geodin cannot deal damage, this value won't be relevant for this mob
-        "attack_damage": 0.0
+        "movement_speed": 0.2
       },
       // The time in ticks a geodin needs to be stuck for to convert into block form
       "conversion_time": 1200
@@ -75,32 +78,48 @@ The configuration file can be found at `/config/pyrellium.json`
   "enchants": {
     "rebound": {
       // Maximum level of the enchantment
+      // Setting this to 0 means it cannot appear in survival
       "max_level": 3,
-      // Configuration options determining where the enchantment can be found
-      // Setting these all to false means the enchantment can't be obtained in survival
-      "distribution": {
-        // Whether the enchantment can appear as an option on the enchanting table
-        "enchant_table_roll": false,
-        // Whether the enchantment can be offered on enchanted books sold by librarians
-        "librarian_book_trade": true,
-        // Whether the enchantment can be found on items or books found in chests/from fishing
-        "found_on_enchanted_loot": true
-      },
       // The amount of velocity each level of the enchantment adds to the redirected entity
       "added_velocity_per_level": 0.2,
       // The range in blocks that you can redirect entities from
       // Due to fast movement and still needing to hit the hitbox,
       // this number can feel a lot lower than it actually is.
       "rebound_range": 6.0
+    },
+    "wind_rider": {
+      // Maximum level of the enchantment
+      // Setting this to 0 means it cannot appear in survival
+      "max_level": 3,
+      // The amount of upwards velocity each level of the enchantment adds to the base updraft velocity
+      // Base value can be set with 'updraft_velocity'
+      "added_updraft_velocity_per_level": 0.3,
+      // The amount durability damage a single level adds when catching an updraft
+      // Unenchanted durability damage is 1
+      "added_durability_damage_per_level": 1
+    },
+    "glide": {
+      // Maximum level of the enchantment
+      // Setting this to 0 means it cannot appear in survival
+      "max_level": 1
     }
   },
+  // Configuration options for aspects that didn't really fit any other category
+  "misc": {
+    // The base amount of upwards velocity gained by catching an updraft
+    // The wind rider enchant adds onto this
+    "updraft_velocity": 1.2,
+    // Whether players can catch updrafts while elytra flying
+    // Also determines whether elytra can be enchanted with wind rider
+    "elytra_catch_updrafts": true
+  },
   // World generation features that apply to multiple biomes
-  "globalFeatures": {
+  "global_features": {
     // Raises the nether height to 192
     // Will be ignored when another mod/datapack already changes the nether height
     "raised_nether_height": true,
-    // Makes the ceiling of the nether 5 solid layers of bedrock, compared to one. 
-    // Intended to discourage nether roof usage.
+    // Makes the ceiling of the nether 5 solid layers of bedrock, compared to one
+    // Intended to discourage nether roof usage
     "thicker_bedrock_ceiling": true,
     // Whether to generate opal geodes across all nether biomes
     "opal_geodes": true,
@@ -113,10 +132,11 @@ The configuration file can be found at `/config/pyrellium.json`
     // Whether to add occasional gilded blackstone in biomes with a lot of blackstone
     "gilded_blackstone_patches": true,
     // Whether to generate bones on the floor of soul sand valley
-    "soul_sand_valley_bones": true
+    "soul_sand_valley_bones": true,
+    // Whether to add basalt vents across the basalt deltas
+    "basalt_deltas_vents": true
   },
-  // Configuration for the individual biomes pyrellium adds
-  // Duplicate options across biomes do the same thing, just applied to their respective biome
+  // Configuration for the individual biomes Pyrellium adds
   "biomes": {
     "blackstone_springs": {
       // Whether to generate the biome in the world
@@ -125,51 +145,67 @@ The configuration file can be found at `/config/pyrellium.json`
       "generate_blackstone_rocks": true
     },
     "burning_grove": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
-      // Whether to generate patches of pyrolillies on the floor
+      // Whether to generate patches of pyrolilies on the floor
       // Does not affect the ability for pyrolilies to spawn from bone mealing amber nylium
       "generate_pyrolily": true
     },
     "crystal_forest": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
       // Whether to generate patches of amethyst and opal buds on the floor
       "generate_floor_crystals": true
     },
     "frostburn_valley": {
-      "enable_biome": true,
+      // Whether to generate the biome in the world
+      "enable_biome": true
     },
     "ghostly_woods": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
-      // Whether to generate headstones on the floor. Can cause lag.
+      // Whether to generate headstones on the floor. Can cause world gen lag
       "generate_headstones": true
     },
     "infested_valley": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
-      // Whether to generate cobwebs and silk carpets on the floor.
+      // Whether to generate cobwebs and silk carpets on the floor
       "generate_floor_decorations": true,
-      // Whether to generate hanging silk from the ceiling.
+      // Whether to generate hanging silk from the ceiling
       "generate_hanging_silk": true
     },
     "monolith_plains": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
-      // Whether to generate bomb plants across the floor.
+      // Whether to generate bomb plants across the floor
       "generate_bomb_flowers": true,
       // Whether to generate the obsidian pillars
       "generate_monolith": true
     },
     "mushroom_wastes": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
-      // Whether to generate spores in the air.
+      // Whether to generate spores in the air
       "generate_spores": true,
       // Whether to generate any of the wall mushrooms
       "generate_wall_mushrooms": true
     },
     "quartz_caverns": {
+      // Whether to generate the biome in the world
       "enable_biome": true,
-      // Whether to generate the smooth quartz spikes across the biome.
+      // Whether to generate the smooth quartz spikes across the biome
       "generate_quartz_spikes": true,
-      // Whether to generate cracks of rough and budding quartz.
+      // Whether to generate cracks of rough and budding quartz
       "generate_quartz_cracks": true
+    }
+  },
+  // Configuration options applying to compatibility between other mods
+  // Will do nothing if the relevant mod is not installed
+  "compatibility": {
+    "curios": {
+      // Whether apply the effects of Pyrellium equipment when in a Trinkets slot
+      "apply_equipment_effects": true
     }
   }
 }
@@ -213,4 +249,15 @@ Features, like biomes, are also entirely defined by vanilla datapack in pyrelliu
 
 ## Surface Rules
 Similarly to biome noise, pyrellium seperates surface rules into its own file, this time found in `worldgen/surface_rules`. Like biome noise it will safely merge with the other surface rules, so for pyrellium only the mod-specific surface rules are defined (found [here](https://github.com/Theawsomelamp/pyrellium/blob/1.21.1/src/main/resources/data/pyrellium/worldgen/surface_rules/pyrellium.json))
+
+## Gliding & Updrafts
+For compatibility purposes, Pyrellium exposes parts of it's gliding and updraft systems to datapack
+
+To define more updraft creating blocks, blocks can be added to the `updraft_blocks` tag, located in Pyrellium's block tag folder
+
+To define more gliding items, items can be added to the `gliders` tag, located in Pyrellium's item tag folder.
+To define more updraft catching items, items can be added to the `updraft_catchers` tag. The `gliders` tag is automatically added.
+
+(1.21.1+)
+To define more items that can be enchanted with wind rider, items can be added to the `wind_rider_enchantable` item tag. The glide enchantment works the same way, with the `glide_enchantable` item tag.
 
